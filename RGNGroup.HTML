@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGN Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1018;
+  --navy-deep: #0f1620;
+  --panel: #141c28;
+  --line: #233040;
+  --bronze: #b88a52;
+  --bronze-light: #d4ac7a;
+  --white: #ffffff;
+  --offwhite: #e6e9ed;
+  --gray: #8d97a3;
+  --light-gray: #b4bcc6;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--offwhite);
+  font-family: 'Cairo', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 78px;
+  background: rgba(10,16,24,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid rgba(184,138,82,0.2);
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo-mark {
+  width: 38px; height: 38px; border: 1px solid var(--bronze);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 18px;
+  color: var(--bronze);
+}
+.nav-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; letter-spacing: 0.12em;
+  color: var(--white); line-height: 1.1;
+}
+.nav-logo-text small {
+  display: block; font-size: 9px; font-weight: 400; letter-spacing: 0.2em;
+  color: var(--bronze); text-transform: uppercase; margin-top: 3px;
+  font-family: 'Cairo', sans-serif;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-size: 13px; letter-spacing: 0.05em; color: var(--light-gray); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--bronze); }
+.nav-cta {
+  padding: 11px 26px; border: 1px solid var(--bronze);
+  color: var(--bronze); font-size: 12px; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none; font-weight: 500;
+  transition: all 0.25s;
+}
+.nav-cta:hover { background: var(--bronze); color: var(--navy); }
+.lang-toggle {
+  display: flex; align-items: center; border: 0.5px solid rgba(184,138,82,0.4);
+  border-radius: 2px; overflow: hidden; margin-right: 16px;
+}
+.lang-toggle button {
+  padding: 7px 14px; background: transparent; border: none; cursor: pointer;
+  font-size: 11px; letter-spacing: 0.1em; color: var(--gray);
+  transition: all 0.2s; font-family: 'Cairo', sans-serif; font-weight: 500;
+}
+.lang-toggle button.active { background: var(--bronze); color: var(--navy); }
+.lang-toggle button:not(.active):hover { color: var(--bronze); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; padding-top: 78px; }
+.hero-text { display: flex; flex-direction: column; justify-content: center; padding: 80px 64px 80px 80px; }
+.hero-eyebrow {
+  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--bronze); margin-bottom: 30px;
+  display: flex; align-items: center; gap: 16px;
+}
+.hero-eyebrow::before { content: ''; width: 40px; height: 0.5px; background: var(--bronze); }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(46px, 5.6vw, 78px);
+  font-weight: 500; line-height: 1.12;
+  color: var(--white); margin-bottom: 26px;
+}
+.hero-title em { font-style: italic; color: var(--bronze); }
+.hero-sub { font-size: 15px; line-height: 1.95; color: var(--gray); max-width: 440px; margin-bottom: 44px; }
+.hero-actions { display: flex; gap: 16px; align-items: center; }
+.btn-primary {
+  padding: 16px 38px; background: var(--bronze); color: var(--navy);
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  text-decoration: none; font-weight: 600; transition: all 0.25s; display: inline-block;
+}
+.btn-primary:hover { background: var(--bronze-light); }
+.btn-ghost {
+  font-size: 13px; color: var(--light-gray); text-decoration: none;
+  letter-spacing: 0.05em; border-bottom: 0.5px solid var(--line);
+  padding-bottom: 3px; transition: all 0.2s;
+}
+.btn-ghost:hover { color: var(--white); border-color: var(--gray); }
+.hero-stats { display: flex; gap: 44px; margin-top: 56px; }
+.hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; color: var(--bronze); line-height: 1; }
+.hero-stat-txt { font-size: 11px; color: var(--gray); letter-spacing: 0.05em; margin-top: 6px; }
+.hero-visual {
+  background: linear-gradient(165deg, var(--panel), var(--navy-deep));
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border-right: 0.5px solid rgba(184,138,82,0.15);
+}
+.skyline { position: relative; width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 60px 50px 0; }
+.bldg { background: var(--line); position: relative; }
+.bldg::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--bronze); opacity: 0.7; }
+.bldg.b1 { width: 36px; height: 38%; }
+.bldg.b2 { width: 44px; height: 62%; }
+.bldg.b3 { width: 32px; height: 48%; }
+.bldg.b4 { width: 50px; height: 82%; }
+.bldg.b5 { width: 38px; height: 56%; }
+.bldg.b6 { width: 30px; height: 32%; }
+.hero-badge {
+  position: absolute; top: 40px; right: 40px;
+  border: 1px solid rgba(184,138,82,0.4); padding: 18px 22px; text-align: center;
+  background: rgba(10,16,24,0.55);
+}
+.badge-num { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; color: var(--bronze); display: block; }
+.badge-txt { font-size: 10px; letter-spacing: 0.18em; color: var(--gray); text-transform: uppercase; margin-top: 2px; }
+.hero-stripe { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--bronze), transparent); }
+
+/* MARQUEE */
+.marquee-wrap { border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line); padding: 16px 0; overflow: hidden; background: var(--panel); }
+.marquee-track { display: flex; gap: 56px; animation: marquee 20s linear infinite; width: max-content; }
+.marquee-track span { font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: 0.25em; color: var(--gray); text-transform: uppercase; white-space: nowrap; }
+.marquee-track .dot { color: var(--bronze); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SERVICES */
+.section { padding: 100px 80px; }
+.section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; border-bottom: 0.5px solid var(--line); padding-bottom: 24px; }
+.section-label { font-size: 12px; letter-spacing: 0.3em; color: var(--bronze); text-transform: uppercase; margin-bottom: 12px; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3.8vw, 48px); font-weight: 500; color: var(--white); }
+.view-all { font-size: 12px; letter-spacing: 0.15em; color: var(--gray); text-transform: uppercase; text-decoration: none; border-bottom: 0.5px solid var(--line); padding-bottom: 2px; transition: all 0.2s; white-space: nowrap; margin-bottom: 6px; }
+.view-all:hover { color: var(--bronze); border-color: var(--bronze); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.service-card { background: var(--panel); position: relative; overflow: hidden; cursor: pointer; border: 0.5px solid var(--line); }
+.service-card:hover .service-overlay { opacity: 1; }
+.service-card:hover .service-icon-wrap { transform: scale(1.04); }
+.service-img-wrap { aspect-ratio: 4/3; overflow: hidden; background: var(--navy-deep); position: relative; }
+.service-icon-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.6s ease; }
+.service-icon-wrap i { font-size: 54px; color: var(--bronze); opacity: 0.85; }
+.service-line { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--bronze); transform: scaleX(0); transition: transform 0.4s ease; transform-origin: right; }
+.service-card:hover .service-line { transform: scaleX(1); transform-origin: left; }
+.service-overlay { position: absolute; inset: 0; background: rgba(10,16,24,0.65); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.overlay-btn { padding: 12px 26px; border: 0.5px solid var(--bronze); color: var(--bronze); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+.service-info { padding: 22px 22px 26px; }
+.service-tag { font-size: 10px; letter-spacing: 0.2em; color: var(--bronze); text-transform: uppercase; margin-bottom: 8px; }
+.service-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--white); margin-bottom: 8px; }
+.service-desc { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+/* WHY US */
+.why-section { background: var(--panel); padding: 100px 80px; border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.why-text .section-label { margin-bottom: 16px; }
+.why-text .section-title { margin-bottom: 24px; }
+.why-desc { font-size: 14px; line-height: 1.9; color: var(--gray); margin-bottom: 40px; }
+.features { display: flex; flex-direction: column; gap: 28px; }
+.feature { display: flex; align-items: flex-start; gap: 20px; padding-bottom: 28px; border-bottom: 0.5px solid var(--line); }
+.feature:last-child { border-bottom: none; padding-bottom: 0; }
+.feature-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; color: var(--bronze); line-height: 1; min-width: 40px; }
+.feature-body h4 { font-size: 15px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+.feature-body p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+.why-visual { aspect-ratio: 4/5; background: var(--navy-deep); display: flex; align-items: center; justify-content: center; position: relative; border: 0.5px solid var(--line); }
+.brand-mark { font-family: 'Cormorant Garamond', serif; font-size: 100px; font-weight: 600; color: var(--line); user-select: none; }
+.why-tag { position: absolute; bottom: 32px; right: 32px; left: 32px; font-size: 10px; letter-spacing: 0.25em; color: var(--bronze); text-transform: uppercase; text-align: center; }
+.gold-line { width: 40px; height: 0.5px; background: var(--bronze); margin: 8px auto 0; }
+
+/* PILLARS — 3 business lines */
+.pillars-section { padding: 100px 80px; }
+.pillars-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 56px; }
+.pillar { background: var(--panel); border: 0.5px solid var(--line); padding: 36px 30px; text-align: center; transition: border-color 0.3s; }
+.pillar:hover { border-color: var(--bronze); }
+.pillar i { font-size: 36px; color: var(--bronze); margin-bottom: 18px; display: block; }
+.pillar h4 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500; color: var(--white); margin-bottom: 10px; }
+.pillar p { font-size: 12.5px; color: var(--gray); line-height: 1.7; }
+
+/* TESTIMONIAL */
+.testimonial-section { padding: 100px 80px; text-align: center; }
+.testimonial-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 2.8vw, 34px); font-weight: 400; font-style: italic; color: var(--white); line-height: 1.6; max-width: 780px; margin: 0 auto 32px; }
+.testimonial-author { font-size: 11px; letter-spacing: 0.3em; color: var(--bronze); text-transform: uppercase; }
+.stars { color: var(--bronze); letter-spacing: 4px; margin-bottom: 24px; font-size: 14px; }
+
+/* CTA BANNER */
+.cta-banner { background: var(--panel); border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line); padding: 80px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.cta-banner h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.4vw, 44px); font-weight: 500; color: var(--white); }
+.cta-banner h2 em { font-style: italic; color: var(--bronze); }
+.cta-banner p { font-size: 13px; color: var(--gray); margin-top: 8px; }
+
+/* FOOTER */
+footer { padding: 64px 80px 32px; border-top: 0.5px solid var(--line); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 64px; margin-bottom: 48px; }
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.footer-logo-mark { width: 34px; height: 34px; border: 1px solid var(--bronze); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 16px; color: var(--bronze); }
+.footer-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--white); letter-spacing: 0.08em; }
+.footer-desc { font-size: 13px; color: var(--gray); line-height: 1.8; max-width: 300px; }
+.footer-col h4 { font-size: 11px; letter-spacing: 0.25em; color: var(--white); text-transform: uppercase; margin-bottom: 20px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { font-size: 13px; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: var(--bronze); }
+.footer-bottom { border-top: 0.5px solid var(--line); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 11px; color: var(--line); }
+.footer-bottom p span { color: var(--bronze); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-text { padding: 48px 24px; }
+  .hero-visual { min-height: 280px; }
+  .hero-stats { flex-wrap: wrap; gap: 28px; }
+  .section, .pillars-section { padding: 64px 24px; }
+  .grid-3, .pillars-grid { grid-template-columns: 1fr; }
+  .why-section { padding: 64px 24px; }
+  .why-grid { grid-template-columns: 1fr; gap: 48px; }
+  .cta-banner { padding: 48px 24px; grid-template-columns: 1fr; }
+  footer { padding: 48px 24px 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">R</div>
+    <div class="nav-logo-text">RGN<small>GROUP</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#pillars" data-t="nav1">قطاعاتنا</a></li>
+    <li><a href="#about" data-t="nav2">من نحن</a></li>
+    <li><a href="#contact" data-t="nav3">تواصل</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('ar')" id="btn-ar">عربي</button>
+      <button onclick="setLang('en')" id="btn-en">EN</button>
+    </div>
+    <a href="#contact" class="nav-cta" data-t="nav_cta">تواصل معنا</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text reveal">
+    <div class="hero-eyebrow" data-t="hero_eyebrow">مجموعة RGN</div>
+    <h1 class="hero-title" data-t="hero_title">رؤية واحدة<br><em>قطاعات</em><br>متعددة</h1>
+    <p class="hero-sub" data-t="hero_sub">RGN Group — مجموعة متكاملة في التطوير العقاري واللوجستيات والاستشارات، نبني القيمة من خلال الخبرة والرؤية الاستراتيجية الشاملة.</p>
+    <div class="hero-actions">
+      <a href="#pillars" class="btn-primary" data-t="hero_cta1">اكتشف قطاعاتنا</a>
+      <a href="#about" class="btn-ghost" data-t="hero_cta2">تعرف علينا</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">3</div><div class="hero-stat-txt" data-t="stat1">قطاعات أعمال</div></div>
+      <div><div class="hero-stat-num">+50</div><div class="hero-stat-txt" data-t="stat2">مشروع ناجح</div></div>
+      <div><div class="hero-stat-num">+12</div><div class="hero-stat-txt" data-t="stat3">سنة خبرة</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="skyline">
+      <div class="bldg b1"></div>
+      <div class="bldg b2"></div>
+      <div class="bldg b3"></div>
+      <div class="bldg b4"></div>
+      <div class="bldg b5"></div>
+      <div class="bldg b6"></div>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-num">50+</span>
+      <span class="badge-txt" data-t="badge_txt">مشروع متكامل</span>
+    </div>
+    <div class="hero-stripe"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>تطوير عقاري</span><span class="dot">✦</span>
+    <span>لوجستيات</span><span class="dot">✦</span>
+    <span>استشارات</span><span class="dot">✦</span>
+    <span>REAL ESTATE</span><span class="dot">✦</span>
+    <span>LOGISTICS</span><span class="dot">✦</span>
+    <span>CONSULTING</span><span class="dot">✦</span>
+    <span>تطوير عقاري</span><span class="dot">✦</span>
+    <span>لوجستيات</span><span class="dot">✦</span>
+    <span>استشارات</span><span class="dot">✦</span>
+    <span>REAL ESTATE</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- PILLARS: 3 business lines -->
+<section class="pillars-section" id="pillars">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label" data-t="pillars_label">مجالات عملنا</div>
+      <h2 class="section-title" data-t="pillars_title">ثلاثة قطاعات، رؤية واحدة</h2>
+    </div>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <i class="ti ti-building-estate" aria-hidden="true"></i>
+      <h4 data-t="pillar1_h">التطوير العقاري</h4>
+      <p data-t="pillar1_p">تخطيط وتطوير مشاريع عقارية سكنية وتجارية متكاملة من الفكرة حتى التسليم</p>
+    </div>
+    <div class="pillar reveal">
+      <i class="ti ti-truck-delivery" aria-hidden="true"></i>
+      <h4 data-t="pillar2_h">اللوجستيات</h4>
+      <p data-t="pillar2_p">حلول نقل وتخزين وإدارة سلاسل التوريد بكفاءة وموثوقية عالية</p>
+    </div>
+    <div class="pillar reveal">
+      <i class="ti ti-presentation" aria-hidden="true"></i>
+      <h4 data-t="pillar3_h">الاستشارات</h4>
+      <p data-t="pillar3_p">استشارات استراتيجية واستثمارية مدروسة تدعم نمو الأعمال والمشاريع</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES (detailed) -->
+<section class="section" id="services">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label" data-t="col_label">ما نقدمه</div>
+      <h2 class="section-title" data-t="col_title">خدماتنا المتكاملة</h2>
+    </div>
+    <a href="#" class="view-all" data-t="col_viewall">عرض كل المشاريع ←</a>
+  </div>
+  <div class="grid-3">
+    <div class="service-card reveal">
+      <div class="service-img-wrap">
+        <div class="service-icon-wrap"><i class="ti ti-building-skyscraper" aria-hidden="true"></i></div>
+        <div class="service-line"></div>
+        <div class="service-overlay"><div class="overlay-btn" data-t="prod_discover">اطلب التفاصيل</div></div>
+      </div>
+      <div class="service-info">
+        <div class="service-tag" data-t="p1_tag">عقارات</div>
+        <div class="service-name" data-t="p1_name">تطوير المشاريع العقارية</div>
+        <div class="service-desc" data-t="p1_desc">من شراء الأرض إلى التصميم والبناء والتسويق والبيع</div>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img-wrap">
+        <div class="service-icon-wrap"><i class="ti ti-route" aria-hidden="true"></i></div>
+        <div class="service-line"></div>
+        <div class="service-overlay"><div class="overlay-btn" data-t="prod_discover">اطلب التفاصيل</div></div>
+      </div>
+      <div class="service-info">
+        <div class="service-tag" data-t="p2_tag">لوجستيات</div>
+        <div class="service-name" data-t="p2_name">إدارة سلاسل التوريد</div>
+        <div class="service-desc" data-t="p2_desc">شبكة نقل وتخزين تغطي احتياجات عملائنا بكفاءة وسرعة</div>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-img-wrap">
+        <div class="service-icon-wrap"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+        <div class="service-line"></div>
+        <div class="service-overlay"><div class="overlay-btn" data-t="prod_discover">اطلب التفاصيل</div></div>
+      </div>
+      <div class="service-info">
+        <div class="service-tag" data-t="p3_tag">استشارات</div>
+        <div class="service-name" data-t="p3_name">الاستشارات الاستراتيجية</div>
+        <div class="service-desc" data-t="p3_desc">تحليل وتخطيط استثماري يدعم قرارات عملائنا بثقة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="why-grid">
+    <div class="why-text reveal">
+      <div class="section-label" data-t="why_label">لماذا تختارنا</div>
+      <h2 class="section-title" data-t="why_title">خبرة شاملة<br>برؤية موحدة</h2>
+      <p class="why-desc" data-t="why_desc">RGN Group تجمع بين ثلاثة قطاعات استراتيجية تحت رؤية واحدة، لنقدم لعملائنا حلولاً متكاملة بدلاً من خدمات منفصلة.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-num">01</div>
+          <div class="feature-body">
+            <h4 data-t="f1_h">خبرة متعددة القطاعات</h4>
+            <p data-t="f1_p">فريق متخصص في العقارات واللوجستيات والاستشارات معاً</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-num">02</div>
+          <div class="feature-body">
+            <h4 data-t="f2_h">شفافية كاملة في التعامل</h4>
+            <p data-t="f2_p">تقارير دورية ومتابعة واضحة لكل مرحلة من مراحل العمل</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-num">03</div>
+          <div class="feature-body">
+            <h4 data-t="f3_h">شبكة علاقات استراتيجية</h4>
+            <p data-t="f3_p">شراكات موثوقة تسهل تنفيذ المشاريع بأعلى كفاءة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="brand-mark">R</div>
+      <div class="why-tag">
+        RGN Group
+        <div class="gold-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section reveal">
+  <div class="stars">★★★★★</div>
+  <blockquote class="testimonial-quote" data-t="testimonial_q">
+    "تعاملنا مع RGN Group بثلاث مشاريع مختلفة — عقاري، لوجستي، واستشاري. في كل مرة كانت النتيجة احترافية ودقيقة. شريك حقيقي للنمو"
+  </blockquote>
+  <div class="testimonial-author" data-t="testimonial_a">مستثمر — منطقة الخليج</div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="contact">
+  <div class="reveal">
+    <h2 data-t="cta_title">هل تبحث عن<br><em>شريك استراتيجي؟</em></h2>
+    <p data-t="cta_sub">تواصلوا معنا للحصول على استشارة أولية مجانية</p>
+  </div>
+  <div class="reveal" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
+    <a href="tel:+961" class="btn-primary" data-t="cta_btn1">احجز استشارة مجانية</a>
+    <a href="https://wa.me/" class="btn-ghost" data-t="cta_btn2">أو تواصل عبر واتساب ←</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark">R</div>
+        <div class="footer-logo-text">RGN GROUP</div>
+      </div>
+      <p class="footer-desc" data-t="footer_desc">RGN Group — مجموعة متكاملة في التطوير العقاري واللوجستيات والاستشارات، نبني الثقة من خلال النتائج.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-t="footer_links">روابط سريعة</h4>
+      <ul>
+        <li><a href="#" data-t="nav1">قطاعاتنا</a></li>
+        <li><a href="#" data-t="nav2">من نحن</a></li>
+        <li><a href="#" data-t="footer_projects">مشاريعنا</a></li>
+        <li><a href="#" data-t="nav3">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-t="footer_contact">تواصل</h4>
+      <ul>
+        <li><a href="#">+961 xx xxx xxx</a></li>
+        <li><a href="#">info@rgngroup.com</a></li>
+        <li><a href="#" data-t="footer_loc">بيروت، لبنان</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>RGN Group</span> — <span data-t="footer_rights">جميع الحقوق محفوظة</span></p>
+    <p style="font-size:11px;color:#233040;" data-t="footer_credit">تصميم احترافي بسعر مناسب</p>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  ar: {
+    nav1: 'قطاعاتنا', nav2: 'من نحن', nav3: 'تواصل', nav_cta: 'تواصل معنا',
+    hero_eyebrow: 'مجموعة RGN',
+    hero_title: 'رؤية واحدة<br><em>قطاعات</em><br>متعددة',
+    hero_sub: 'RGN Group — مجموعة متكاملة في التطوير العقاري واللوجستيات والاستشارات، نبني القيمة من خلال الخبرة والرؤية الاستراتيجية الشاملة.',
+    hero_cta1: 'اكتشف قطاعاتنا', hero_cta2: 'تعرف علينا',
+    stat1: 'قطاعات أعمال', stat2: 'مشروع ناجح', stat3: 'سنة خبرة',
+    badge_txt: 'مشروع متكامل',
+    pillars_label: 'مجالات عملنا', pillars_title: 'ثلاثة قطاعات، رؤية واحدة',
+    pillar1_h: 'التطوير العقاري', pillar1_p: 'تخطيط وتطوير مشاريع عقارية سكنية وتجارية متكاملة من الفكرة حتى التسليم',
+    pillar2_h: 'اللوجستيات', pillar2_p: 'حلول نقل وتخزين وإدارة سلاسل التوريد بكفاءة وموثوقية عالية',
+    pillar3_h: 'الاستشارات', pillar3_p: 'استشارات استراتيجية واستثمارية مدروسة تدعم نمو الأعمال والمشاريع',
+    col_label: 'ما نقدمه', col_title: 'خدماتنا المتكاملة', col_viewall: 'عرض كل المشاريع ←',
+    prod_discover: 'اطلب التفاصيل',
+    p1_tag: 'عقارات', p1_name: 'تطوير المشاريع العقارية', p1_desc: 'من شراء الأرض إلى التصميم والبناء والتسويق والبيع',
+    p2_tag: 'لوجستيات', p2_name: 'إدارة سلاسل التوريد', p2_desc: 'شبكة نقل وتخزين تغطي احتياجات عملائنا بكفاءة وسرعة',
+    p3_tag: 'استشارات', p3_name: 'الاستشارات الاستراتيجية', p3_desc: 'تحليل وتخطيط استثماري يدعم قرارات عملائنا بثقة',
+    why_label: 'لماذا تختارنا', why_title: 'خبرة شاملة<br>برؤية موحدة',
+    why_desc: 'RGN Group تجمع بين ثلاثة قطاعات استراتيجية تحت رؤية واحدة، لنقدم لعملائنا حلولاً متكاملة بدلاً من خدمات منفصلة.',
+    f1_h: 'خبرة متعددة القطاعات', f1_p: 'فريق متخصص في العقارات واللوجستيات والاستشارات معاً',
+    f2_h: 'شفافية كاملة في التعامل', f2_p: 'تقارير دورية ومتابعة واضحة لكل مرحلة من مراحل العمل',
+    f3_h: 'شبكة علاقات استراتيجية', f3_p: 'شراكات موثوقة تسهل تنفيذ المشاريع بأعلى كفاءة',
+    testimonial_q: '"تعاملنا مع RGN Group بثلاث مشاريع مختلفة — عقاري، لوجستي، واستشاري. في كل مرة كانت النتيجة احترافية ودقيقة. شريك حقيقي للنمو"',
+    testimonial_a: 'مستثمر — منطقة الخليج',
+    cta_title: 'هل تبحث عن<br><em>شريك استراتيجي؟</em>', cta_sub: 'تواصلوا معنا للحصول على استشارة أولية مجانية',
+    cta_btn1: 'احجز استشارة مجانية', cta_btn2: 'أو تواصل عبر واتساب ←',
+    footer_desc: 'RGN Group — مجموعة متكاملة في التطوير العقاري واللوجستيات والاستشارات، نبني الثقة من خلال النتائج.',
+    footer_links: 'روابط سريعة', footer_projects: 'مشاريعنا', footer_contact: 'تواصل', footer_loc: 'بيروت، لبنان',
+    footer_rights: 'جميع الحقوق محفوظة', footer_credit: 'تصميم احترافي بسعر مناسب',
+    dir: 'rtl'
+  },
+  en: {
+    nav1: 'Sectors', nav2: 'About', nav3: 'Contact', nav_cta: 'Contact Us',
+    hero_eyebrow: 'RGN Group',
+    hero_title: 'One Vision<br><em>Multiple</em><br>Sectors',
+    hero_sub: 'RGN Group — an integrated group spanning real estate development, logistics, and consulting, building value through expertise and comprehensive strategic vision.',
+    hero_cta1: 'Explore Our Sectors', hero_cta2: 'About Us',
+    stat1: 'Business Sectors', stat2: 'Successful Projects', stat3: 'Years of Experience',
+    badge_txt: 'Integrated Projects',
+    pillars_label: 'Our Business Lines', pillars_title: 'Three Sectors, One Vision',
+    pillar1_h: 'Real Estate Development', pillar1_p: 'Planning and developing residential and commercial real estate projects from concept to delivery',
+    pillar2_h: 'Logistics', pillar2_p: 'Transport, warehousing, and supply chain management solutions with high efficiency and reliability',
+    pillar3_h: 'Consulting', pillar3_p: 'Strategic and investment consulting that supports business and project growth',
+    col_label: 'What We Offer', col_title: 'Our Integrated Services', col_viewall: 'View All Projects →',
+    prod_discover: 'Request Details',
+    p1_tag: 'Real Estate', p1_name: 'Real Estate Project Development', p1_desc: 'From land acquisition to design, construction, marketing, and sales',
+    p2_tag: 'Logistics', p2_name: 'Supply Chain Management', p2_desc: 'A transport and storage network covering our clients\' needs with efficiency and speed',
+    p3_tag: 'Consulting', p3_name: 'Strategic Consulting', p3_desc: 'Carefully studied investment analysis and planning that supports client decisions with confidence',
+    why_label: 'Why Choose Us', why_title: 'Comprehensive Expertise<br>One Unified Vision',
+    why_desc: 'RGN Group brings together three strategic sectors under one vision, offering our clients integrated solutions instead of separate services.',
+    f1_h: 'Multi-Sector Expertise', f1_p: 'A team specialized in real estate, logistics, and consulting together',
+    f2_h: 'Complete Transparency', f2_p: 'Regular reports and clear follow-up at every stage of the work',
+    f3_h: 'Strategic Network', f3_p: 'Trusted partnerships that facilitate project execution with maximum efficiency',
+    testimonial_q: '"We worked with RGN Group on three different projects — real estate, logistics, and consulting. Each time the result was professional and precise. A true partner for growth."',
+    testimonial_a: 'Investor — Gulf Region',
+    cta_title: 'Looking for a<br><em>Strategic Partner?</em>', cta_sub: 'Contact us for a free initial consultation',
+    cta_btn1: 'Book a Free Consultation', cta_btn2: 'Or Reach Us on WhatsApp →',
+    footer_desc: 'RGN Group — an integrated group in real estate development, logistics, and consulting, building trust through results.',
+    footer_links: 'Quick Links', footer_projects: 'Our Projects', footer_contact: 'Contact', footer_loc: 'Beirut, Lebanon',
+    footer_rights: 'All rights reserved', footer_credit: 'Professionally designed at a fair price',
+    dir: 'ltr'
+  }
+};
+
+function setLang(lang) {
+  const t = translations[lang];
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.setAttribute('dir', t.dir);
+  document.documentElement.setAttribute('lang', lang);
+  document.querySelector('.nav-links').style.flexDirection = lang === 'ar' ? 'row-reverse' : 'row';
+}
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
